@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6920
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.accountingauditpractice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6920")
+  (:iri-base "https://itonami.cloud/ns/accounting-audit-practice#")
+
+  (class :accounting-audit-practice/EngagementIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:accounting-audit-practice/DomainGovernedArtifact])
+    (:primary-key :accounting-audit-practice/entityId)
+    (:required [:accounting-audit-practice/entityId :accounting-audit-practice/intakeDate :accounting-audit-practice/engagementType :accounting-audit-practice/scopeDescription :accounting-audit-practice/isActive])
+    (:invariant "An engagement intake must have a completed independence screening before any audit opinion can be issued.")
+    (:meaning "governor"))
+
+  (class :accounting-audit-practice/IndependenceScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:accounting-audit-practice/DomainGovernedArtifact])
+    (:primary-key :accounting-audit-practice/entityId)
+    (:required [:accounting-audit-practice/entityId :accounting-audit-practice/screeningDate :accounting-audit-practice/threatLevel :accounting-audit-practice/safeguardsApplied :accounting-audit-practice/isCleared])
+    (:invariant "Once an audit opinion is marked as final, its opinionType and opinionDate fields must not be modified.")
+    (:meaning "invariant"))
+
+  (class :accounting-audit-practice/AuditOpinion
+    (:extends [:kotoba/Resource])
+    (:implements [:accounting-audit-practice/DomainGovernedArtifact])
+    (:primary-key :accounting-audit-practice/entityId)
+    (:required [:accounting-audit-practice/entityId :accounting-audit-practice/opinionDate :accounting-audit-practice/opinionType :accounting-audit-practice/findingsCount :accounting-audit-practice/isFinal])
+    (:invariant "A tax filing submission must occur within the statutory filing period relative to the engagement intake date.")
+    (:meaning "constraint"))
+
+  (class :accounting-audit-practice/TaxFilingSubmission
+    (:extends [:kotoba/Resource])
+    (:implements [:accounting-audit-practice/DomainGovernedArtifact])
+    (:primary-key :accounting-audit-practice/entityId)
+    (:required [:accounting-audit-practice/entityId :accounting-audit-practice/filingDate :accounting-audit-practice/filingType :accounting-audit-practice/amountDue :accounting-audit-practice/isSubmitted])
+    (:invariant "All ledger entries linked to a final audit opinion must be reconciled before the engagement can be closed.")
+    (:meaning "invariant"))
+
+  (class :accounting-audit-practice/PracticeLedger
+    (:extends [:kotoba/Resource])
+    (:implements [:accounting-audit-practice/DomainGovernedArtifact])
+    (:primary-key :accounting-audit-practice/entityId)
+    (:required [:accounting-audit-practice/entityId :accounting-audit-practice/postingDate :accounting-audit-practice/accountCode :accounting-audit-practice/amount :accounting-audit-practice/isReconciled])
+    (:invariant "Corporate intelligence records older than 90 days must be refreshed before being relied upon in an engagement.")
+    (:meaning "constraint"))
+
+  (class :accounting-audit-practice/CorporateIntelRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:accounting-audit-practice/DomainGovernedArtifact])
+    (:primary-key :accounting-audit-practice/entityId)
+    (:required [:accounting-audit-practice/entityId :accounting-audit-practice/researchDate :accounting-audit-practice/entityName :accounting-audit-practice/riskScore :accounting-audit-practice/isVerified])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Corporate intelligence data gathered during engagement research and risk assessment."))
+
+  (relation :accounting-audit-practice/engagementHasScreening
+    (:from :accounting-audit-practice/EngagementIntake)
+    (:to :accounting-audit-practice/IndependenceScreening)
+    (:foreign-key :accounting-audit-practice/entityId))
+
+  (relation :accounting-audit-practice/engagementProducesOpinion
+    (:from :accounting-audit-practice/EngagementIntake)
+    (:to :accounting-audit-practice/AuditOpinion)
+    (:foreign-key :accounting-audit-practice/entityId))
+
+  (relation :accounting-audit-practice/engagementGeneratesFiling
+    (:from :accounting-audit-practice/EngagementIntake)
+    (:to :accounting-audit-practice/TaxFilingSubmission)
+    (:foreign-key :accounting-audit-practice/entityId))
+
+  (relation :accounting-audit-practice/engagementInformsIntel
+    (:from :accounting-audit-practice/EngagementIntake)
+    (:to :accounting-audit-practice/CorporateIntelRecord)
+    (:foreign-key :accounting-audit-practice/entityId))
+
+  (relation :accounting-audit-practice/opinionPostsToLedger
+    (:from :accounting-audit-practice/AuditOpinion)
+    (:to :accounting-audit-practice/PracticeLedger)
+    (:foreign-key :accounting-audit-practice/entityId))
+
+  (action :accounting-audit-practice/register-engagement-intake
+    (:target :accounting-audit-practice/EngagementIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new engagement intake record when a prospective engagement request is received."))
+
+  (action :accounting-audit-practice/conduct-independence-screening
+    (:target :accounting-audit-practice/IndependenceScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates and records the independence assessment for an engagement."))
+
+  (action :accounting-audit-practice/issue-audit-opinion
+    (:target :accounting-audit-practice/AuditOpinion)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes and issues the formal audit opinion for a completed engagement."))
+
+  (action :accounting-audit-practice/submit-tax-filing
+    (:target :accounting-audit-practice/TaxFilingSubmission)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a tax filing as prepared and submitted to the relevant authority."))
+
+  (action :accounting-audit-practice/reconcile-ledger-entry
+    (:target :accounting-audit-practice/PracticeLedger)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a ledger entry as reconciled against source documentation."))
+
+  (action :accounting-audit-practice/verify-corporate-intel
+    (:target :accounting-audit-practice/CorporateIntelRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks corporate intelligence data as verified through secondary sources."))
+
+)
