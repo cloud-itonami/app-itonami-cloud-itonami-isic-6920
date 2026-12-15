@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-692-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6920",
+  "ontologySha256": "5daee16f5f4d01531dca8e005b6b219a734fb8b32f6fff303ed92bd4720ccea0",
+  "ontologyMetadataSha256": "5293b057c91cec3e2034ee900e1c07cfef4ab30899a1e36ee7d7fbba6b93baa9",
+  "sdkTreeSha256": "bdbc85522a3a88395cda947af9dd4afb13197edf1b504a26d1e6653ed37cba65",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7dab1cdeacfa7f4cb7e3f72d54c223d608484e2683ee53b171ccbb3cd0818e06"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a7f3dc97ffa073fa7a537e91269280b6ff5127241d9944ffe947cb402cab8f00"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "9b226283e1e187fbfb012bee21858ffa409d56a1444c8de60796aea374fecb92"
+    },
+    {
+      "path": "sdk/ontology/actions/conductIndependenceScreening.ts",
+      "sha256": "70635e2175f6874261a6e740283b574433ff0b1a6f2c5fe52e2542a0d9c3f211"
+    },
+    {
+      "path": "sdk/ontology/actions/issueAuditOpinion.ts",
+      "sha256": "fc97412f66eea10003e9852706e95f575ba9377ae27875854d2b0d42fb2f95e0"
+    },
+    {
+      "path": "sdk/ontology/actions/reconcileLedgerEntry.ts",
+      "sha256": "2c64f659c5191c0d9951e0bc5838dba17893829e81afb90f6fc5dd60ae13e5df"
+    },
+    {
+      "path": "sdk/ontology/actions/registerEngagementIntake.ts",
+      "sha256": "504183ca602bdfc884e8ab4c82358479c375388608ff56756ac2f417d7a13a2a"
+    },
+    {
+      "path": "sdk/ontology/actions/submitTaxFiling.ts",
+      "sha256": "d84a1489630f9386d7a1f0549cbb1f932c6ee7b9a42ba4e1856ffd6d4eaef7c0"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyCorporateIntel.ts",
+      "sha256": "941bca05cdfda533ef20786b61146e249c03eed3a96ae83c8ef1d5a7c3f0ba77"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7b86075b0c278b9ad2c4f8bfab080065a6a35be4c1aa6fa212fd24183612fb27"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "33dc4a2644b91671676f7188ac8ee6964c94eaee4d9496b9208e768ab533cfa8"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditOpinion.ts",
+      "sha256": "828b17202d9aecb37a8203690544b0ee1e45bd2ecc9ee2662bc65feca1d420a9"
+    },
+    {
+      "path": "sdk/ontology/objects/CorporateIntelRecord.ts",
+      "sha256": "18dab52ece81a6833cdfa08864360eb1b3ee56063b483f065c461acfb739a216"
+    },
+    {
+      "path": "sdk/ontology/objects/EngagementIntake.ts",
+      "sha256": "dcf1e286e04a5215e4cd2d98b3effd6a9794d7e68cdc0a4091159f28ca3671d5"
+    },
+    {
+      "path": "sdk/ontology/objects/IndependenceScreening.ts",
+      "sha256": "1d93360eda12851cef453866ca7ccc4b161626b5b8fa1129451c30781ae03dab"
+    },
+    {
+      "path": "sdk/ontology/objects/PracticeLedger.ts",
+      "sha256": "8f49958161ec54a1297800b91eb68a39979abe7746fcb9ade5a091542809bdb9"
+    },
+    {
+      "path": "sdk/ontology/objects/TaxFilingSubmission.ts",
+      "sha256": "a35583fa3f2456140cb9ab590118b642b1578e494096f1a4789df2252a0cfbfe"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
