@@ -1,6 +1,6 @@
-export { AuditOpinion } from './objects/AuditOpinion.js';
-export { CorporateIntelRecord } from './objects/CorporateIntelRecord.js';
-export { EngagementIntake } from './objects/EngagementIntake.js';
-export { IndependenceScreening } from './objects/IndependenceScreening.js';
-export { PracticeLedger } from './objects/PracticeLedger.js';
-export { TaxFilingSubmission } from './objects/TaxFilingSubmission.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic6920ConceptNode } from './objects/Isic6920ConceptNode.js';
+export { Isic6920CrosswalkEdge } from './objects/Isic6920CrosswalkEdge.js';
+export { Isic6920Receipt } from './objects/Isic6920Receipt.js';
+export { Isic6920SchemeEntry } from './objects/Isic6920SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
